@@ -1,34 +1,59 @@
 import React from 'react';
 
-function Contact() {
+const Contact = () => {
   return (
-    <section id="contact" className="section">
-      <div className="container">
-        <h2 className="section-title">Contact</h2>
-        
-        <div className="card">
-          <p style={{ fontSize: '16px', color: '#ababab', marginBottom: '24px' }}>
-            I'm always open to discussing new projects, creative ideas, or opportunities 
-            to be part of your visions. Feel free to reach out!
-          </p>
-          <div style={{ display: 'flex', gap: '12px' }}>
-            <a href="mailto:roopak@gmail.com" className="btn btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-              </svg>
-              Send Email
-            </a>
-            <a href="#" className="btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              Download CV
-            </a>
+    <section className="contact-section">
+      <h2 className="contact-title">Let's talk</h2>
+      <div className="contact-content">
+        <div className="contact-info">
+          <div className="contact-group">
+            <p className="contact-label">Time for me: <span className="contact-value">10:36 AM</span></p>
           </div>
+          
+          <div className="contact-group">
+            <p className="contact-label">Email:</p>
+            <a href="mailto:johnsmith@gmail.com" className="contact-link">↗ johnsmith@gmail.com</a>
+          </div>
+          
+          <div className="contact-group">
+            <p className="contact-label">Phone:</p>
+            <a href="tel:+11234567890" className="contact-link">📞 (123) 456 7890</a>
+          </div>
+          
+          <div className="contact-group">
+            <p className="contact-label">Socials:</p>
+            <div className="contact-socials">
+              <a href="#" className="contact-social-link">𝕏 Twitter</a>
+              <a href="#" className="contact-social-link">📷 Instagram</a>
+              <a href="#" className="contact-social-link">💼 LinkedIn</a>
+            </div>
+          </div>
+        </div>
+        
+        <div className="contact-form-wrapper">
+          <p className="form-label">Reach out:</p>
+          <form className="contact-form">
+            <input 
+              type="text" 
+              placeholder="Your name" 
+              className="form-input"
+            />
+            <input 
+              type="email" 
+              placeholder="Your Email address" 
+              className="form-input"
+            />
+            <textarea 
+              placeholder="Message" 
+              className="form-textarea"
+              rows="5"
+            ></textarea>
+            <button type="submit" className="form-button">Send Message</button>
+          </form>
         </div>
       </div>
     </section>
   );
-}
+};
 
 export default Contact;
