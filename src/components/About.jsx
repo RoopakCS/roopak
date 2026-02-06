@@ -6,13 +6,13 @@ const About = () => {
       <h2 className="about-title">About me</h2>
       <div className="about-content">
         <p>
-          Hello, I'm Roopak C S, a web designer with 15 years of expertise in crafting visually stunning 
-          and user-friendly digital experiences.
+          Hello, I'm Roopak C S, a web developer and UI/UX designer based in Chennai. I enjoy identifying 
+          real-world problems and building simple, practical web solutions to solve them.
         </p>
         <p>
-          My journey in web design began with a curiosity for how websites work and a desire to 
-          create something meaningful on the digital canvas. Over the years, I've honed my skills in 
-          user interface design, front-end development, and user experience optimization.
+          I have skills in both web development and UI/UX design, and I focus on creating clean, 
+          user-friendly applications. Currently pursuing B.Tech in Information Technology at 
+          Saveetha Engineering College, I'm passionate about crafting intuitive digital experiences.
         </p>
       </div>
     </section>

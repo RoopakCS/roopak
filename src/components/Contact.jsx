@@ -1,4 +1,5 @@
 import React from 'react';
+import { ExternalLink, Phone, Linkedin, Github, Code } from 'lucide-react';
 
 const Contact = () => {
   return (
@@ -7,25 +8,25 @@ const Contact = () => {
       <div className="contact-content">
         <div className="contact-info">
           <div className="contact-group">
-            <p className="contact-label">Time for me: <span className="contact-value">10:36 AM</span></p>
+            <p className="contact-label">Location: <span className="contact-value">Chennai, India</span></p>
           </div>
           
           <div className="contact-group">
             <p className="contact-label">Email:</p>
-            <a href="mailto:johnsmith@gmail.com" className="contact-link">↗ johnsmith@gmail.com</a>
+            <a href="mailto:roopaksenthilkumar@gmail.com" className="contact-link"><ExternalLink size={14} /> roopaksenthilkumar@gmail.com</a>
           </div>
           
           <div className="contact-group">
             <p className="contact-label">Phone:</p>
-            <a href="tel:+11234567890" className="contact-link">📞 (123) 456 7890</a>
+            <a href="tel:+919994454835" className="contact-link"><Phone size={14} /> +91 99944 54835</a>
           </div>
           
           <div className="contact-group">
             <p className="contact-label">Socials:</p>
             <div className="contact-socials">
-              <a href="#" className="contact-social-link">𝕏 Twitter</a>
-              <a href="#" className="contact-social-link">📷 Instagram</a>
-              <a href="#" className="contact-social-link">💼 LinkedIn</a>
+              <a href="https://linkedin.com/in/roopakcs" target="_blank" rel="noopener noreferrer" className="contact-social-link"><Linkedin size={14} /> LinkedIn</a>
+              <a href="https://github.com/RoopakCS" target="_blank" rel="noopener noreferrer" className="contact-social-link"><Github size={14} /> GitHub</a>
+              <a href="https://leetcode.com/u/roopaksenthilkumar/" target="_blank" rel="noopener noreferrer" className="contact-social-link"><Code size={14} /> LeetCode</a>
             </div>
           </div>
         </div>

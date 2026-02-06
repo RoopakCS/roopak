@@ -1,4 +1,5 @@
 import React from 'react';
+import { MapPin, ExternalLink, Download, Code, Linkedin } from 'lucide-react';
 
 const Hero = () => {
   return (
@@ -13,10 +14,10 @@ const Hero = () => {
           />
           <div className="profile-info">
             <h1 className="profile-name">Roopak C S</h1>
-            <p className="profile-title">Web developer</p>
+            <p className="profile-title">Web Developer & UI/UX Designer</p>
             <p className="profile-location">
-              <span className="location-icon">📍</span>
-              Ramanathapuram, Tamil Nadu
+              <MapPin size={14} className="location-icon" />
+              Chennai, Tamil Nadu
             </p>
             <p className="profile-status">
               <span className="status-dot"></span>
@@ -25,12 +26,12 @@ const Hero = () => {
           </div>
         </div>
         <div className="profile-right">
-          <a href="#" className="action-link">
-            <span className="link-icon">↗</span>
-            Get Template
+          <a href="https://github.com/RoopakCS" target="_blank" rel="noopener noreferrer" className="action-link">
+            <ExternalLink size={14} className="link-icon" />
+            GitHub
           </a>
           <a href="#" className="action-link">
-            <span className="download-icon">↓</span>
+            <Download size={14} className="download-icon" />
             Download CV
           </a>
         </div>
@@ -39,16 +40,16 @@ const Hero = () => {
       {/* Contact Row */}
       <div className="contact-row">
         <a href="mailto:roopaksenthilkumar@gmail.com" className="email-link">
-          <span className="email-icon">↗</span>
+          <ExternalLink size={14} className="email-icon" />
           roopaksenthilkumar@gmail.com
         </a>
         <div className="social-links">
-          <a href="#" className="social-link">
-            <span className="social-icon">𝕏</span>
-            Twitter
+          <a href="https://leetcode.com/u/roopaksenthilkumar/" target="_blank" rel="noopener noreferrer" className="social-link">
+            <Code size={14} className="social-icon" />
+            LeetCode
           </a>
-          <a href="#" className="social-link">
-            <span className="social-icon">in</span>
+          <a href="https://linkedin.com/in/roopakcs" target="_blank" rel="noopener noreferrer" className="social-link">
+            <Linkedin size={14} className="social-icon" />
             LinkedIn
           </a>
         </div>

@@ -23,12 +23,12 @@ function App() {
         <Hero />
         <About />
         <Projects />
-        <Experience />
-        <Certifications />
-        <Stack />
         <Education />
+        <Experience />
+        <Stack />
+        <Certifications />
         <Contact />
-        <Footer />
+        {/* <Footer /> */}
       </section>
     </div>
   );

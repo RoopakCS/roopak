@@ -1,4 +1,5 @@
 import React from 'react';
+import { ExternalLink } from 'lucide-react';
 
 const Certifications = () => {
   return (
@@ -7,34 +8,34 @@ const Certifications = () => {
       <div className="certifications-list">
         <div className="certification-item">
           <div className="certification-info">
-            <h3 className="certification-name">Certified Web Developer (CWD)</h3>
-            <p className="certification-org">International Web Association, 2021</p>
+            <h3 className="certification-name">Google UX Design Professional Certificate</h3>
+            <p className="certification-org">Google</p>
           </div>
-          <a href="#" className="certification-link">View ↗</a>
+          <a href="https://www.coursera.org/account/accomplishments/specialization/ZID7HLFRGLU8" target="_blank" rel="noopener noreferrer" className="certification-link">View <ExternalLink size={14} /></a>
         </div>
 
         <div className="certification-item">
           <div className="certification-info">
-            <h3 className="certification-name">User Experience (UX) Design Certification</h3>
-            <p className="certification-org">Nielsen Norman Group, 2018</p>
+            <h3 className="certification-name">HTML and CSS in Depth</h3>
+            <p className="certification-org">Meta (Coursera)</p>
           </div>
-          <a href="#" className="certification-link">View ↗</a>
+          <a href="https://www.coursera.org/account/accomplishments/certificate/UB2S8M0I8DZ0" target="_blank" rel="noopener noreferrer" className="certification-link">View <ExternalLink size={14} /></a>
         </div>
 
         <div className="certification-item">
           <div className="certification-info">
-            <h3 className="certification-name">Advanced HTML5 and CSS3 Specialist</h3>
-            <p className="certification-org">W3Schools, 2016</p>
+            <h3 className="certification-name">Interactivity with JavaScript</h3>
+            <p className="certification-org">University of Michigan (Coursera)</p>
           </div>
-          <a href="#" className="certification-link">View ↗</a>
+          <a href="https://www.coursera.org/account/accomplishments/verify/K5IJS9TSC7EU" target="_blank" rel="noopener noreferrer" className="certification-link">View <ExternalLink size={14} /></a>
         </div>
 
         <div className="certification-item">
           <div className="certification-info">
-            <h3 className="certification-name">Google Analytics Individual Qualification (GAIQ)</h3>
-            <p className="certification-org">Google, 2015</p>
+            <h3 className="certification-name">Connecting to MongoDB in Node.js</h3>
+            <p className="certification-org">MongoDB University</p>
           </div>
-          <a href="#" className="certification-link">View ↗</a>
+          <a href="https://learn.mongodb.com/c/rs20y0DASLqf3FgdO43Amw" target="_blank" rel="noopener noreferrer" className="certification-link">View <ExternalLink size={14} /></a>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { MapPin } from 'lucide-react';
 
 const Experience = () => {
   return (
@@ -8,17 +9,17 @@ const Experience = () => {
         <div className="experience-item">
           <div className="experience-header">
             <div className="experience-left">
-              <p className="experience-location">📍 San Francisco, CA</p>
-              <h3 className="experience-company">Digital Innovations Agency</h3>
-              <p className="experience-role">Senior Web Designer</p>
+              <p className="experience-location"><MapPin size={14} /> Chennai, Tamil Nadu</p>
+              <h3 className="experience-company">Tech Society, Saveetha Engineering College</h3>
+              <p className="experience-role">Secretary</p>
             </div>
-            <span className="experience-date">Jan 2019 - Present</span>
+            <span className="experience-date">2025 - Present</span>
           </div>
           <ul className="experience-points">
-            <li>Led the redesign of high-traffic websites, resulting in a 30% increase in user engagement.</li>
-            <li>Managed a team of junior designers, providing mentorship and overseeing project timelines.</li>
-            <li>Collaborated with cross-functional teams to develop innovative design solutions for diverse clients.</li>
-            <li>Implemented responsive design principles to ensure optimal performance across all devices.</li>
+            <li>Led projects under the Web Development Community including the Tech Society website, a college transport application, and the HackHustle hackathon website.</li>
+            <li>Organized and designed Codeception, a DevTools-based multi-stage web challenge with hidden clues and a live leaderboard.</li>
+            <li>Helped students organize their own technical events.</li>
+            <li>Guided students through project-based learning activities.</li>
           </ul>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { MapPin } from 'lucide-react';
 
 const Education = () => {
   return (
@@ -8,28 +9,28 @@ const Education = () => {
         <div className="education-item">
           <div className="education-header">
             <div className="education-left">
-              <p className="education-location">📍 Berkeley, CA</p>
-              <h3 className="education-degree">Master of Science in Web Design and Development</h3>
-              <p className="education-institution">University of California</p>
+              <p className="education-location"><MapPin size={14} /> Chennai, Tamil Nadu</p>
+              <h3 className="education-degree">B.Tech in Information Technology</h3>
+              <p className="education-institution">Saveetha Engineering College</p>
             </div>
-            <span className="education-date">2010 - 2012</span>
+            <span className="education-date">2023 - 2027</span>
           </div>
           <p className="education-desc">
-            Focused on advanced web technologies, user experience design, and front-end development.
+            GPA: 8.4 / 10 (up to 4th semester)
           </p>
         </div>
 
         <div className="education-item">
           <div className="education-header">
             <div className="education-left">
-              <p className="education-location">📍 Seattle, WA</p>
-              <h3 className="education-degree">Bachelor of Fine Arts in Graphic Design</h3>
-              <p className="education-institution">University of Washington</p>
+              <p className="education-location"><MapPin size={14} /> Ramanathapuram, Tamil Nadu</p>
+              <h3 className="education-degree">Higher Secondary Education</h3>
+              <p className="education-institution">Velumanickam Matric. Hr. Sec. School</p>
             </div>
-            <span className="education-date">2002 - 2006</span>
+            <span className="education-date">2021 - 2023</span>
           </div>
           <p className="education-desc">
-            Emphasized visual communication, design principles, and digital media.
+            Percentage: 93%
           </p>
         </div>
       </div>
