@@ -3,7 +3,7 @@ import { ExternalLink } from 'lucide-react';
 
 const Stack = () => {
   return (
-    <section className="stack-section">
+    <section id="stack" className="stack-section">
       <h2 className="stack-title">Skills</h2>
       <div className="stack-grid">
         {/* Languages */}

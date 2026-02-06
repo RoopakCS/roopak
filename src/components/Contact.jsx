@@ -3,7 +3,7 @@ import { ExternalLink, Phone, Linkedin, Github, Code } from 'lucide-react';
 
 const Contact = () => {
   return (
-    <section className="contact-section">
+    <section id="contact" className="contact-section">
       <h2 className="contact-title">Let's talk</h2>
       <div className="contact-content">
         <div className="contact-info">

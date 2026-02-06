@@ -3,7 +3,7 @@ import { MapPin } from 'lucide-react';
 
 const Experience = () => {
   return (
-    <section className="experience-section">
+    <section id="experience" className="experience-section">
       <h2 className="experience-title">Experience</h2>
       <div className="experience-list">
         <div className="experience-item">

@@ -3,15 +3,15 @@ import { MapPin } from 'lucide-react';
 
 const Education = () => {
   return (
-    <section className="education-section">
+    <section id="education" className="education-section">
       <h2 className="education-title">Education</h2>
       <div className="education-list">
         <div className="education-item">
           <div className="education-header">
             <div className="education-left">
               <p className="education-location"><MapPin size={14} /> Chennai, Tamil Nadu</p>
-              <h3 className="education-degree">B.Tech in Information Technology</h3>
-              <p className="education-institution">Saveetha Engineering College</p>
+              <h3 className="education-degree">Saveetha Engineering College</h3>
+              <p className="education-institution">B.Tech in Information Technology</p>
             </div>
             <span className="education-date">2023 - 2027</span>
           </div>
@@ -23,9 +23,9 @@ const Education = () => {
         <div className="education-item">
           <div className="education-header">
             <div className="education-left">
-              <p className="education-location"><MapPin size={14} /> Ramanathapuram, Tamil Nadu</p>
-              <h3 className="education-degree">Higher Secondary Education</h3>
-              <p className="education-institution">Velumanickam Matric. Hr. Sec. School</p>
+              <p className="education-location"><MapPin size={14} />Ramanathapuram, Tamil Nadu</p>
+              <h3 className="education-degree">Velumanickam Matric. Hr. Sec. School</h3>
+              <p className="education-institution">Higher Secondary Education</p>
             </div>
             <span className="education-date">2021 - 2023</span>
           </div>

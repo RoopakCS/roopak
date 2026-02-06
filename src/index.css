@@ -21,14 +21,20 @@ body {
 .container {
   max-width: 720px;
   margin: 0 auto;
-  padding: 24px 20px;
+  padding: 80px 20px 24px 20px;
 }
 
 /* Navigation */
 .nav {
   display: flex;
   justify-content: center;
-  margin-bottom: 48px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 16px 20px;
+  background: transparent;
 }
 
 .nav-links {
@@ -229,6 +235,7 @@ body {
 /* About Section */
 .about-section {
   margin-top: 24px;
+  scroll-margin-top: 80px;
 }
 
 .about-title {
@@ -271,18 +278,19 @@ body {
   }
   
   .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
+    gap: 2px;
   }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .nav-link {
+    padding: 6px 8px;
+    font-size: 11px;
   }
 }
 
 /* Projects Section */
 .projects-section {
   margin-top: 48px;
+  scroll-margin-top: 80px;
 }
 
 .projects-header {
@@ -417,6 +425,12 @@ body {
   transform: translateX(2px);
 }
 
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Certifications Section */
 .certifications-section {
   margin-top: 48px;
@@ -485,6 +499,7 @@ body {
 /* Experience Section */
 .experience-section {
   margin-top: 48px;
+  scroll-margin-top: 80px;
 }
 
 .experience-title {
@@ -567,6 +582,7 @@ body {
 /* Stack Section */
 .stack-section {
   margin-top: 48px;
+  scroll-margin-top: 80px;
 }
 
 .stack-title {
@@ -673,6 +689,7 @@ body {
 /* Education Section */
 .education-section {
   margin-top: 48px;
+  scroll-margin-top: 80px;
 }
 
 .education-title {
@@ -750,6 +767,7 @@ body {
   margin-top: 48px;
   padding-top: 48px;
   border-top: 1px solid #1a1a1a;
+  scroll-margin-top: 80px;
 }
 
 .contact-title {

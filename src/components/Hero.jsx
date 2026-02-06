@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, ExternalLink, Download, Code, Linkedin } from 'lucide-react';
+import { MapPin, ExternalLink, Download, Code, Linkedin, Github } from 'lucide-react';
 
 const Hero = () => {
   return (
@@ -26,13 +26,9 @@ const Hero = () => {
           </div>
         </div>
         <div className="profile-right">
-          <a href="https://github.com/RoopakCS" target="_blank" rel="noopener noreferrer" className="action-link">
+          <a href="/Roopak's CV.pdf" className="action-link" target='_blank'>
             <ExternalLink size={14} className="link-icon" />
-            GitHub
-          </a>
-          <a href="#" className="action-link">
-            <Download size={14} className="download-icon" />
-            Download CV
+            Open CV
           </a>
         </div>
       </div>
@@ -51,6 +47,9 @@ const Hero = () => {
           <a href="https://linkedin.com/in/roopakcs" target="_blank" rel="noopener noreferrer" className="social-link">
             <Linkedin size={14} className="social-icon" />
             LinkedIn
+          </a><a href="https://github.com/RoopakCS" target="_blank" rel="noopener noreferrer" className="social-link">
+            <Github size={14} className="social-icon" />
+            GitHub
           </a>
         </div>
       </div>

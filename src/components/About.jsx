@@ -2,7 +2,7 @@ import React from 'react';
 
 const About = () => {
   return (
-    <section className="about-section">
+    <section id="about" className="about-section">
       <h2 className="about-title">About me</h2>
       <div className="about-content">
         <p>

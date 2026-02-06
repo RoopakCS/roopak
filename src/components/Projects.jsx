@@ -3,7 +3,7 @@ import { ExternalLink, ArrowRight } from 'lucide-react';
 
 const Projects = () => {
   return (
-    <section className="projects-section">
+    <section id="projects" className="projects-section">
       <div className="projects-header">
         <h2 className="projects-title">Some of my projects</h2>
         <a href="https://github.com/RoopakCS" target="_blank" rel="noopener noreferrer" className="view-all-link">
