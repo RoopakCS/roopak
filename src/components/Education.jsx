@@ -13,7 +13,7 @@ const Education = () => {
               <h3 className="education-degree">Saveetha Engineering College</h3>
               <p className="education-institution">B.Tech in Information Technology</p>
             </div>
-            <span className="education-date">2023 - 2027</span>
+            <span className="education-date">September 2023 - May 2027</span>
           </div>
           <p className="education-desc">
             GPA: 8.4 / 10 (up to 4th semester)

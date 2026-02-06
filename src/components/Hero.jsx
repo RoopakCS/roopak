@@ -1,7 +1,7 @@
 import React from 'react';
-import { MapPin, ExternalLink, Download, Code, Linkedin, Github } from 'lucide-react';
+import { MapPin, ExternalLink, Download, Code, Linkedin, Github, Sun, Moon } from 'lucide-react';
 
-const Hero = () => {
+const Hero = ({ isDarkMode, toggleTheme }) => {
   return (
     <div className="hero-content">
       {/* Profile Card */}
@@ -30,6 +30,9 @@ const Hero = () => {
             <ExternalLink size={14} className="link-icon" />
             Open CV
           </a>
+          {/* <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
+            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+          </button> */}
         </div>
       </div>
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './index.css';
 
 // Components
@@ -14,13 +14,27 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    return saved ? saved === 'dark' : true;
+  });
+
+  useEffect(() => {
+    document.body.classList.toggle('light-mode', !isDarkMode);
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+  }, [isDarkMode]);
+
+  const toggleTheme = () => {
+    setIsDarkMode(!isDarkMode);
+  };
+
   return (
     <div className="container">
-      <Navbar />
+      {/* <Navbar /> */}
 
       {/* Main Content Wrapper */}
       <section className="hero">
-        <Hero />
+        <Hero isDarkMode={isDarkMode} toggleTheme={toggleTheme} />
         <About />
         <Projects />
         <Education />

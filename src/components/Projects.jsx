@@ -5,7 +5,7 @@ const Projects = () => {
   return (
     <section id="projects" className="projects-section">
       <div className="projects-header">
-        <h2 className="projects-title">Some of my projects</h2>
+        <h2 className="projects-title">Projects</h2>
         <a href="https://github.com/RoopakCS" target="_blank" rel="noopener noreferrer" className="view-all-link">
           View all <ExternalLink size={14} />
         </a>
@@ -19,12 +19,12 @@ const Projects = () => {
               alt="Motif" 
               className="project-image"
             />
-            <div className="project-image-overlay">
+            {/* <div className="project-image-overlay">
               <div className="overlay-content">
                 <p className="overlay-text">Music Composition and</p>
                 <p className="overlay-text-bold">Progression Builder</p>
               </div>
-            </div>
+            </div> */}
           </div>
           <div className="project-info">
             <div className="project-details">
@@ -39,16 +39,16 @@ const Projects = () => {
         <a href="https://roopakcs.github.io/book-shelf/" target="_blank" rel="noopener noreferrer" className="project-card">
           <div className="project-image-wrapper">
             <img 
-              src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&h=400&fit=crop" 
+              src="/Book Shelf.png" 
               alt="Book Shelf" 
               className="project-image"
             />
-            <div className="project-image-overlay portfolio-overlay">
+            {/* <div className="project-image-overlay portfolio-overlay">
               <div className="overlay-content">
                 <p className="overlay-text">Discover and Save</p>
                 <p className="overlay-text-bold">Your Favorite Books</p>
               </div>
-            </div>
+            </div> */}
           </div>
           <div className="project-info">
             <div className="project-details">
