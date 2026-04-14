@@ -17,7 +17,7 @@ const Hero = ({ isDarkMode, toggleTheme }) => {
             <p className="profile-title">Web Developer & UI/UX Designer</p>
             <p className="profile-location">
               <MapPin size={14} className="location-icon" />
-              Chennai, Tamil Nadu
+              Ramanathapuram, Tamil Nadu
             </p>
             <p className="profile-status">
               <span className="status-dot"></span>

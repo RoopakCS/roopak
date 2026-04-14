@@ -8,7 +8,7 @@ const Contact = () => {
       <div className="contact-content">
         <div className="contact-info">
           <div className="contact-group">
-            <p className="contact-label">Location: <span className="contact-value">Chennai, India</span></p>
+            <p className="contact-label">Location: <span className="contact-value">Ramanathapuram, India</span></p>
           </div>
           
           <div className="contact-group">

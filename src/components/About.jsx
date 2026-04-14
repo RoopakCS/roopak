@@ -6,7 +6,7 @@ const About = () => {
       <h2 className="about-title">About me</h2>
       <div className="about-content">
         <p>
-          Hello, I'm Roopak C S, a web developer and UI/UX designer based in Chennai. I enjoy identifying 
+          Hello, I'm Roopak C S, a web developer and UI/UX designer. I enjoy identifying 
           real-world problems and building simple, practical web solutions to solve them.
         </p>
         <p>
