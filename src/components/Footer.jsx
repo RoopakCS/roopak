@@ -1,12 +1,32 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { MapPin, Linkedin, Github, Code, Mail } from 'lucide-react';
 
-const PambanBridgeArt = () => (
+const TRAIN_START = -90;
+const TRAIN_END = 690;
+const TRAIN_LENGTH = 81;
+const TRAIN_SPEED = (TRAIN_END - TRAIN_START) / 22; // matches original 22s crossing
+const SPAN_START = 274;
+const SPAN_END = 398;
+const STOP_X = SPAN_START - TRAIN_LENGTH - 10; // stops cleanly on left viaduct (front at x=264)
+
+const formatISTTime = () =>
+  new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  })
+    .format(new Date())
+    .toUpperCase();
+
+const PambanBridgeArt = ({ isLifted, isWarning, trainRef }) => (
   <svg
     viewBox="0 0 672 92"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    className="pamban-bridge-svg"
+    className={`pamban-bridge-svg${isLifted ? ' is-lifted' : ''}${
+      isWarning ? ' is-warning' : ''
+    }`}
     aria-hidden="true"
   >
     <defs>
@@ -68,7 +88,7 @@ const PambanBridgeArt = () => (
 
       {/* Animated train crossing the bridge */}
       <g clipPath="url(#bridgeDeckClip)">
-        <g className="pamban-train">
+        <g ref={trainRef} className="pamban-train" transform="translate(128, 0)">
           {/* Locomotive */}
           <path d="M60 49 L60 42 L77 42 L80 45 L80 49 Z" fill="#171717" />
           <line x1="63" y1="45" x2="67" y2="45" strokeOpacity="0.7" />
@@ -120,7 +140,7 @@ const PambanBridgeArt = () => (
       </g>
 
       {/* Central Steel Truss Lift Span (drawn over train for depth) */}
-      <g>
+      <g className="pamban-lift-span">
         <line x1="286" y1="40" x2="386" y2="40" />
         <line x1="286" y1="54" x2="386" y2="54" />
         <line x1="286" y1="50" x2="386" y2="50" strokeOpacity="0.55" />
@@ -131,12 +151,15 @@ const PambanBridgeArt = () => (
             <line x1={x + 20} y1="40" x2={x} y2="54" strokeOpacity="0.7" />
           </g>
         ))}
-        {/* Vertical lift cables */}
+      </g>
+
+      {/* Vertical lift cables */}
+      <g className="pamban-cables">
         <line x1="286" y1="14" x2="286" y2="40" strokeDasharray="2 2" strokeOpacity="0.6" />
         <line x1="386" y1="14" x2="386" y2="40" strokeDasharray="2 2" strokeOpacity="0.6" />
-        {/* Tower top connecting tie cable */}
-        <path d="M286 15 Q336 22 386 15" strokeOpacity="0.35" />
       </g>
+      {/* Tower top connecting tie cable */}
+      <path d="M286 15 Q336 22 386 15" strokeOpacity="0.35" />
 
       {/* Distant small fishing boat gently bobbing beneath right strait */}
       <g className="pamban-boat" strokeOpacity="0.65">
@@ -154,17 +177,153 @@ const PambanBridgeArt = () => (
 );
 
 const Footer = () => {
+  // 'down' | 'queued' (waiting for train to clear span) | 'up'
+  const [spanMode, setSpanMode] = useState('down');
+  const [istTime, setIstTime] = useState(() => formatISTTime());
+
+  const trainRef = useRef(null);
+  const trainXRef = useRef(128);
+  const spanModeRef = useRef('down');
+
+  useEffect(() => {
+    spanModeRef.current = spanMode;
+  }, [spanMode]);
+
+  useEffect(() => {
+    const updateTime = () => setIstTime(formatISTTime());
+    const msUntilNextMinute = (60 - new Date().getSeconds()) * 1000 + 50;
+    let intervalId;
+    const timeoutId = window.setTimeout(() => {
+      updateTime();
+      intervalId = window.setInterval(updateTime, 60000);
+    }, msUntilNextMinute);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      if (intervalId) window.clearInterval(intervalId);
+    };
+  }, []);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (reducedMotion) {
+      trainRef.current?.setAttribute('transform', 'translate(128, 0)');
+      return undefined;
+    }
+
+    let rafId;
+    let lastTime = performance.now();
+
+    const tick = (now) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      let x = trainXRef.current;
+      const mode = spanModeRef.current;
+      const trainFront = x + TRAIN_LENGTH;
+      const trainBack = x;
+      const isOnSpan = trainFront > SPAN_START && trainBack < SPAN_END;
+
+      // Auto-lift once a queued train finishes clearing the lift span
+      if (mode === 'queued' && !isOnSpan) {
+        spanModeRef.current = 'up';
+        setSpanMode('up');
+      }
+
+      const currentMode = spanModeRef.current;
+
+      if (currentMode === 'up' && x <= STOP_X && x + TRAIN_SPEED * dt >= STOP_X) {
+        // Hold cleanly on the left viaduct before the open span
+        x = STOP_X;
+      } else if (currentMode === 'up' && x === STOP_X) {
+        x = STOP_X;
+      } else {
+        // Otherwise keep moving (including after crossing the span!)
+        x += TRAIN_SPEED * dt;
+        if (x > TRAIN_END) {
+          x = TRAIN_START;
+        }
+      }
+
+      trainXRef.current = x;
+      trainRef.current?.setAttribute('transform', `translate(${x.toFixed(2)}, 0)`);
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  const handleToggleSpan = () => {
+    const mode = spanModeRef.current;
+    if (mode === 'up' || mode === 'queued') {
+      spanModeRef.current = 'down';
+      setSpanMode('down');
+      return;
+    }
+
+    const x = trainXRef.current;
+    const isOnSpan = x + TRAIN_LENGTH > SPAN_START && x < SPAN_END;
+    if (isOnSpan) {
+      spanModeRef.current = 'queued';
+      setSpanMode('queued');
+    } else {
+      spanModeRef.current = 'up';
+      setSpanMode('up');
+    }
+  };
+
+  const isLifted = spanMode === 'up';
+  const isWarning = spanMode === 'up' || spanMode === 'queued';
+
+  let hintText = 'Lift span';
+  if (spanMode === 'queued') {
+    hintText = 'Letting train pass';
+  } else if (spanMode === 'up') {
+    hintText = 'Lower span';
+  }
+
   return (
     <footer className="site-footer">
       <div className="pamban-bridge-wrap">
-        <PambanBridgeArt />
+        <button
+          type="button"
+          className="pamban-bridge-btn"
+          onClick={handleToggleSpan}
+          aria-pressed={isWarning}
+          aria-label={
+            isLifted
+              ? 'Lower Pamban Bridge lift span'
+              : spanMode === 'queued'
+                ? 'Cancel Pamban Bridge lift request'
+                : 'Raise Pamban Bridge lift span'
+          }
+        >
+          <PambanBridgeArt
+            isLifted={isLifted}
+            isWarning={isWarning}
+            trainRef={trainRef}
+          />
+          <span
+            className={`pamban-hint${isWarning ? ' is-lifted' : ''}`}
+            aria-hidden="true"
+          >
+            {hintText}
+          </span>
+        </button>
       </div>
 
       <div className="footer-meta-bar">
         <div className="footer-left">
           <span className="footer-location">
-            <MapPin size={12} strokeWidth={1.75} />
+            <MapPin size={12} strokeWidth={1.75} aria-hidden="true" />
             Ramanathapuram, India
+          </span>
+          <span className="footer-clock" aria-label={`Local time in India ${istTime} IST`}>
+            {istTime} IST
           </span>
         </div>
 

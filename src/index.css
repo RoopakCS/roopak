@@ -943,8 +943,52 @@ input {
 
 .pamban-bridge-wrap {
   width: 100%;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+
+.pamban-bridge-wrap:hover {
+  opacity: 1;
+}
+
+.pamban-bridge-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.pamban-bridge-btn:focus-visible {
+  outline: 1px solid var(--border-outline);
+  outline-offset: 6px;
+}
+
+.pamban-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 4px);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.pamban-bridge-btn:hover .pamban-hint,
+.pamban-bridge-btn:focus-visible .pamban-hint,
+.pamban-hint.is-lifted {
+  opacity: 0.85;
+  transform: translate(-50%, 10px);
 }
 
 .pamban-bridge-svg {
@@ -953,16 +997,34 @@ input {
   display: block;
 }
 
-/* Pamban Bridge subtle ambient animations */
-@keyframes trainCross {
-  0% {
-    transform: translateX(-90px);
-  }
-  100% {
-    transform: translateX(690px);
-  }
+.pamban-lift-span {
+  transform: translateY(0);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
+.pamban-cables {
+  transform-origin: 336px 14px;
+  transform: scaleY(1);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.pamban-bridge-svg.is-lifted .pamban-lift-span {
+  transform: translateY(-21px);
+}
+
+.pamban-bridge-svg.is-lifted .pamban-cables {
+  transform: scaleY(0.2);
+}
+
+.pamban-bridge-svg.is-warning .pamban-beacon {
+  stroke: var(--accent-amber);
+  fill: var(--accent-amber);
+  animation-duration: 1.1s;
+}
+
+/* Pamban Bridge subtle ambient animations */
 @keyframes waveDriftA {
   0% {
     transform: translateX(-6px);
@@ -1002,7 +1064,6 @@ input {
 }
 
 .pamban-train {
-  animation: trainCross 22s linear infinite;
   will-change: transform;
 }
 
@@ -1041,6 +1102,12 @@ input {
     animation: none;
   }
 
+  .pamban-lift-span,
+  .pamban-cables,
+  .pamban-hint {
+    transition: none;
+  }
+
   .pamban-train {
     transform: translateX(128px);
   }
@@ -1061,13 +1128,26 @@ input {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .footer-location {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+.footer-clock {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.footer-clock::before {
+  content: '·';
+  margin-right: 10px;
+  opacity: 0.55;
 }
 
 .footer-socials {
