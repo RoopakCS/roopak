@@ -1,28 +1,23 @@
 import React from 'react';
-
-const skills = [
-  'HTML',
-  'CSS',
-  'JavaScript',
-  'React',
-  'Node.js',
-  'Express.js',
-  'MongoDB',
-  'Java',
-  'Python',
-  'Figma',
-];
+import { skillGroups } from '../data/portfolio';
 
 const Stack = () => {
   return (
     <section id="stack" className="section-spacer scroll-reveal">
       <h2 className="mono-label">/stack</h2>
 
-      <div className="stack-pills" role="list" aria-label="Technical skills">
-        {skills.map((skill) => (
-          <span key={skill} className="stack-pill" role="listitem">
-            {skill}
-          </span>
+      <div className="stack-groups" role="list" aria-label="Technical skills">
+        {skillGroups.map((group) => (
+          <div key={group.label} className="stack-group" role="listitem">
+            <span className="stack-group-label">{group.label}</span>
+            <div className="stack-pills">
+              {group.items.map((skill) => (
+                <span key={skill} className="stack-pill">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
     </section>

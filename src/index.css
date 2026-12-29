@@ -870,11 +870,30 @@
 }
 
 /* Stack Pills (/stack) */
+.stack-groups {
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.stack-group {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.stack-group-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
 .stack-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
 }
 
 .stack-pill {
@@ -1221,7 +1240,8 @@
     margin-top: 56px;
   }
 
-  .bio-row {
+  .bio-row,
+  .stack-group {
     grid-template-columns: 80px minmax(0, 1fr);
     gap: 12px;
     align-items: start;
@@ -1281,7 +1301,8 @@
     padding: 0 16px;
   }
 
-  .bio-row {
+  .bio-row,
+  .stack-group {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
   }

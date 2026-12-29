@@ -1,25 +1,5 @@
 import React from 'react';
-
-const builtItems = [
-  {
-    name: 'Motif',
-    href: 'https://motiflab.vercel.app/',
-    mark: 'M',
-    tone: 'default',
-  },
-  {
-    name: 'Thaaragai Naturals',
-    href: 'https://www.thaaragainaturals.store/',
-    mark: 'T',
-    tone: 'azure',
-  },
-  {
-    name: 'Book Shelf',
-    href: 'https://roopakcs.github.io/book-shelf/',
-    mark: 'B',
-    tone: 'amber',
-  },
-];
+import { projects } from '../data/portfolio';
 
 const Hero = () => {
   return (
@@ -40,7 +20,7 @@ const Hero = () => {
         <div className="bio-row" role="listitem">
           <span className="mono-label">/built</span>
           <div className="bio-pills">
-            {builtItems.map((item) => (
+            {projects.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
