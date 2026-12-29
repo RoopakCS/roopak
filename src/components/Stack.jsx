@@ -3,7 +3,7 @@ import { skillGroups } from '../data/portfolio';
 
 const Stack = () => {
   return (
-    <section id="stack" className="section-spacer scroll-reveal">
+    <section id="stack" className="section-spacer">
       <h2 className="mono-label">/stack</h2>
 
       <div className="stack-groups" role="list" aria-label="Technical skills">

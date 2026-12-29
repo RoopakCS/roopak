@@ -106,29 +106,9 @@
 .reveal-delay-3 { animation-delay: 0.18s; }
 .reveal-delay-4 { animation-delay: 0.24s; }
 
-/* Scroll-triggered reveal for below-the-fold sections */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     animation: none;
-  }
-  .scroll-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
   html {
     scroll-behavior: auto;
@@ -1039,6 +1019,13 @@
   transform: translate(-50%, 10px);
 }
 
+@media (hover: none), (pointer: coarse), (max-width: 640px) {
+  .pamban-hint {
+    opacity: 0.72;
+    transform: translate(-50%, 10px);
+  }
+}
+
 .pamban-bridge-svg {
   width: 100%;
   height: auto;
@@ -1176,26 +1163,13 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 
 .footer-location {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-}
-
-.footer-clock {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-}
-
-.footer-clock::before {
-  content: '·';
-  margin-right: 10px;
-  opacity: 0.55;
 }
 
 .footer-socials {

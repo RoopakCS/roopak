@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import './index.css';
 
 import Navbar from './components/Navbar';
@@ -12,35 +12,6 @@ import Stack from './components/Stack';
 import Footer from './components/Footer';
 
 function App() {
-  useEffect(() => {
-    const targets = document.querySelectorAll('.scroll-reveal');
-    if (targets.length === 0) return undefined;
-
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      targets.forEach((el) => el.classList.add('is-visible'));
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="page-shell">
       <Navbar />
@@ -54,7 +25,7 @@ function App() {
         <Certifications />
         <Stack />
 
-        <section id="collaborate" className="collab-band scroll-reveal">
+        <section id="collaborate" className="collab-band">
           <div>
             <h2 className="mono-label">/collaborate</h2>
             <p className="collab-heading">Work with me</p>

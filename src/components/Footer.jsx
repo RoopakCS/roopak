@@ -9,16 +9,6 @@ const SPAN_START = 274;
 const SPAN_END = 398;
 const STOP_X = SPAN_START - TRAIN_LENGTH - 10; // stops cleanly on left viaduct (front at x=264)
 
-const formatISTTime = () =>
-  new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true,
-  })
-    .format(new Date())
-    .toUpperCase();
-
 const PambanBridgeArt = ({ isLifted, isWarning, trainRef }) => (
   <svg
     viewBox="0 0 672 92"
@@ -179,7 +169,6 @@ const PambanBridgeArt = ({ isLifted, isWarning, trainRef }) => (
 const Footer = () => {
   // 'down' | 'queued' (waiting for train to clear span) | 'up'
   const [spanMode, setSpanMode] = useState('down');
-  const [istTime, setIstTime] = useState(() => formatISTTime());
 
   const trainRef = useRef(null);
   const trainXRef = useRef(128);
@@ -188,21 +177,6 @@ const Footer = () => {
   useEffect(() => {
     spanModeRef.current = spanMode;
   }, [spanMode]);
-
-  useEffect(() => {
-    const updateTime = () => setIstTime(formatISTTime());
-    const msUntilNextMinute = (60 - new Date().getSeconds()) * 1000 + 50;
-    let intervalId;
-    const timeoutId = window.setTimeout(() => {
-      updateTime();
-      intervalId = window.setInterval(updateTime, 60000);
-    }, msUntilNextMinute);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-      if (intervalId) window.clearInterval(intervalId);
-    };
-  }, []);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
@@ -319,9 +293,6 @@ const Footer = () => {
           <span className="footer-location">
             <MapPin size={12} strokeWidth={1.75} aria-hidden="true" />
             Ramanathapuram, India
-          </span>
-          <span className="footer-clock" aria-label={`Local time in India ${istTime} IST`}>
-            {istTime} IST
           </span>
         </div>
 

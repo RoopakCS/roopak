@@ -15,7 +15,7 @@ const education = [
 
 const Education = () => {
   return (
-    <section id="education" className="section-spacer scroll-reveal">
+    <section id="education" className="section-spacer">
       <h2 className="mono-label">/education</h2>
 
       <div className="index-list">
