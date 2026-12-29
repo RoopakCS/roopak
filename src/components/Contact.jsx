@@ -1,57 +1,116 @@
-import React from 'react';
-import { ExternalLink, Phone, Linkedin, Github, Code } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+
+const AVATAR_SRC = '/Roopak - Close-Up Headshot (Navy Suit).webp';
 
 const Contact = () => {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const trimmed = email.trim();
+    if (!trimmed) {
+      setStatus('Please enter your email first.');
+      return;
+    }
+
+    const subject = encodeURIComponent('Hello Roopak — Quick inquiry');
+    const body = encodeURIComponent(
+      `Hi Roopak,\n\nI'd love to connect about a project or opportunity.\n\nReply to: ${trimmed}\n`
+    );
+    window.location.href = `mailto:roopaksenthilkumar@gmail.com?subject=${subject}&body=${body}`;
+    setStatus('Opening your mail app…');
+    setEmail('');
+  };
+
   return (
-    <section id="contact" className="contact-section">
-      <h2 className="contact-title">Let's talk</h2>
-      <div className="contact-content">
-        <div className="contact-info">
-          <div className="contact-group">
-            <p className="contact-label">Location: <span className="contact-value">Ramanathapuram, India</span></p>
+    <section
+      id="contact"
+      className="feature-card reveal reveal-delay-2"
+      aria-label="Quick contact"
+    >
+      <div className="inbox-stage" aria-hidden="true">
+        <div className="inbox-mock">
+          <div className="inbox-header">Inbox</div>
+
+          <div className="inbox-row-active">
+            <span className="inbox-unread-dot" />
+            <img
+              src={AVATAR_SRC}
+              alt=""
+              className="inbox-avatar"
+            />
+            <div className="inbox-meta">
+              <div className="inbox-meta-top">
+                <span className="inbox-sender">Roopak C S</span>
+                <span className="inbox-time">Now</span>
+              </div>
+              <p className="inbox-subject">Let&apos;s build something useful</p>
+              <p className="inbox-snippet">Open to roles, freelance &amp; web ideas…</p>
+            </div>
           </div>
-          
-          <div className="contact-group">
-            <p className="contact-label">Email:</p>
-            <a href="mailto:roopaksenthilkumar@gmail.com" className="contact-link"><ExternalLink size={14} /> roopaksenthilkumar@gmail.com</a>
+
+          <div className="inbox-skeleton-row">
+            <span className="inbox-skeleton-circle" />
+            <div className="inbox-skeleton-lines">
+              <span className="inbox-skeleton-bar" style={{ width: '58%' }} />
+              <span className="inbox-skeleton-bar" style={{ width: '82%' }} />
+            </div>
           </div>
-          
-          <div className="contact-group">
-            <p className="contact-label">Phone:</p>
-            <a href="tel:+919994454835" className="contact-link"><Phone size={14} /> +91 99944 54835</a>
+          <div className="inbox-skeleton-row">
+            <span className="inbox-skeleton-circle" />
+            <div className="inbox-skeleton-lines">
+              <span className="inbox-skeleton-bar" style={{ width: '46%' }} />
+              <span className="inbox-skeleton-bar" style={{ width: '74%' }} />
+            </div>
           </div>
-          
-          <div className="contact-group">
-            <p className="contact-label">Socials:</p>
-            <div className="contact-socials">
-              <a href="https://linkedin.com/in/roopakcs" target="_blank" rel="noopener noreferrer" className="contact-social-link"><Linkedin size={14} /> LinkedIn</a>
-              <a href="https://github.com/RoopakCS" target="_blank" rel="noopener noreferrer" className="contact-social-link"><Github size={14} /> GitHub</a>
-              <a href="https://leetcode.com/u/roopaksenthilkumar/" target="_blank" rel="noopener noreferrer" className="contact-social-link"><Code size={14} /> LeetCode</a>
+          <div className="inbox-skeleton-row">
+            <span className="inbox-skeleton-circle" />
+            <div className="inbox-skeleton-lines">
+              <span className="inbox-skeleton-bar" style={{ width: '64%' }} />
+              <span className="inbox-skeleton-bar" style={{ width: '48%' }} />
             </div>
           </div>
         </div>
-        
-        <div className="contact-form-wrapper">
-          <p className="form-label">Reach out:</p>
-          <form className="contact-form">
-            <input 
-              type="text" 
-              placeholder="Your name" 
-              className="form-input"
-            />
-            <input 
-              type="email" 
-              placeholder="Your Email address" 
-              className="form-input"
-            />
-            <textarea 
-              placeholder="Message" 
-              className="form-textarea"
-              rows="5"
-            ></textarea>
-            <button type="submit" className="form-button">Send Message</button>
-          </form>
+      </div>
+
+      <div className="feature-card-body">
+        <div>
+          <h2 className="mono-label">/contact</h2>
+          <p className="feature-card-copy">
+            Internships, projects, and design collabs.{' '}
+            <span>Drop your email and I&apos;ll get back to you.</span>
+          </p>
         </div>
+
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="contact-email" className="feature-form-label">
+            Send a quick note from:
+          </label>
+          <div className="feature-form-row">
+            <input
+              id="contact-email"
+              type="email"
+              value={email}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                if (status) setStatus('');
+              }}
+              placeholder="Enter email"
+              className="feature-input"
+              autoComplete="email"
+            />
+            <button
+              type="submit"
+              className="circle-submit-btn"
+              aria-label="Send email inquiry"
+            >
+              <ArrowRight size={15} strokeWidth={1.75} />
+            </button>
+          </div>
+          {status ? <p className="feature-feedback">{status}</p> : null}
+        </form>
       </div>
     </section>
   );

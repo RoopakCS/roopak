@@ -1,81 +1,84 @@
 import React from 'react';
-import { ExternalLink, ArrowRight } from 'lucide-react';
+import { ArrowUpRight, ChevronRight } from 'lucide-react';
+
+const projects = [
+  {
+    name: 'Motif',
+    mark: 'M',
+    tone: 'default',
+    href: 'https://motiflab.vercel.app/',
+    description:
+      'Music composition and progression builder focused on clean workflows and fast creative iteration.',
+    stack: 'MERN · Tailwind CSS · JWT · PWA',
+  },
+  {
+    name: 'Thaaragai Naturals',
+    mark: 'T',
+    tone: 'azure',
+    href: 'https://www.thaaragainaturals.store/',
+    description:
+      'Full-stack storefront crafted for a natural products brand with responsive design and modern web performance.',
+    stack: 'MERN · Tailwind CSS · JWT · PWA',
+  },
+  {
+    name: 'Book Shelf',
+    mark: 'B',
+    tone: 'amber',
+    href: 'https://roopakcs.github.io/book-shelf/',
+    description:
+      'Discover and save your favorite books using the OpenLibrary API in a lightweight, distraction-free interface.',
+    stack: 'HTML · CSS · JavaScript · OpenLibrary API',
+  },
+];
 
 const Projects = () => {
   return (
-    <section id="projects" className="projects-section">
-      <div className="projects-header">
-        <h2 className="projects-title">Projects</h2>
-        <a href="https://github.com/RoopakCS" target="_blank" rel="noopener noreferrer" className="view-all-link">
-          View all <ExternalLink size={14} />
-        </a>
-      </div>
-      <div className="projects-grid">
-        {/* Project 1 - Motif */}
-        <a href="https://motiflab.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-card">
-          <div className="project-image-wrapper">
-            <img 
-              src="/Motif.png" 
-              alt="Motif" 
-              className="project-image"
-            />
-            {/* <div className="project-image-overlay">
-              <div className="overlay-content">
-                <p className="overlay-text">Music Composition and</p>
-                <p className="overlay-text-bold">Progression Builder</p>
-              </div>
-            </div> */}
-          </div>
-          <div className="project-info">
-            <div className="project-details">
-              <h3 className="project-name">Motif</h3>
-              <p className="project-type">MERN, Tailwind CSS, JWT, PWA</p>
-            </div>
-            <ArrowRight size={18} className="project-arrow" />
-          </div>
-        </a>
+    <section id="projects" className="section-spacer reveal reveal-delay-3">
+      <h2 className="mono-label">/projects</h2>
 
-        {/* Project 2 - Book Shelf */}
-        <a href="https://roopakcs.github.io/book-shelf/" target="_blank" rel="noopener noreferrer" className="project-card">
-          <div className="project-image-wrapper">
-            <img 
-              src="/Book Shelf.png" 
-              alt="Book Shelf" 
-              className="project-image"
-            />
-            {/* <div className="project-image-overlay portfolio-overlay">
-              <div className="overlay-content">
-                <p className="overlay-text">Discover and Save</p>
-                <p className="overlay-text-bold">Your Favorite Books</p>
+      <div className="projects-stack">
+        {projects.map((project) => (
+          <a
+            key={project.name}
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-entry"
+          >
+            <div className="project-entry-head">
+              <div className="project-entry-title-group">
+                <span
+                  className={`project-mark${
+                    project.tone === 'azure'
+                      ? ' project-mark--azure'
+                      : project.tone === 'amber'
+                        ? ' project-mark--amber'
+                        : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  {project.mark}
+                </span>
+                <h3 className="project-entry-name">{project.name}</h3>
               </div>
-            </div> */}
-          </div>
-          <div className="project-info">
-            <div className="project-details">
-              <h3 className="project-name">Book Shelf</h3>
-              <p className="project-type">HTML, CSS, JavaScript, OpenLibrary API</p>
+              <ArrowUpRight size={15} className="project-entry-arrow" />
             </div>
-            <ArrowRight size={18} className="project-arrow" />
-          </div>
-        </a>
-        {/* Project 3 - Thaaragai Naturals */}
-        <a href="https://www.thaaragainaturals.store/" target="_blank" rel="noopener noreferrer" className="project-card">
-          <div className="project-image-wrapper">
-            <img 
-              src="/Thaaragai-Naturals.webp" 
-              alt="Thaaragai Naturals" 
-              className="project-image"
-            />
-          </div>
-          <div className="project-info">
-            <div className="project-details">
-              <h3 className="project-name">Thaaragai Naturals</h3>
-              <p className="project-type">MERN, Tailwind CSS, JWT, PWA</p>
-            </div>
-            <ArrowRight size={18} className="project-arrow" />
-          </div>
-        </a>
+
+            <p className="project-entry-desc">{project.description}</p>
+            <p className="project-entry-meta">{project.stack}</p>
+          </a>
+        ))}
       </div>
+
+      <a
+        href="https://github.com/RoopakCS"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="more-link"
+      >
+        all on github
+        <ChevronRight size={13} />
+      </a>
     </section>
   );
 };

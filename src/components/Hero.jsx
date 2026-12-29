@@ -1,62 +1,86 @@
 import React from 'react';
-import { MapPin, ExternalLink, Download, Code, Linkedin, Github, Sun, Moon } from 'lucide-react';
 
-const Hero = ({ isDarkMode, toggleTheme }) => {
+const builtItems = [
+  {
+    name: 'Motif',
+    href: 'https://motiflab.vercel.app/',
+    mark: 'M',
+    tone: 'default',
+  },
+  {
+    name: 'Thaaragai Naturals',
+    href: 'https://www.thaaragainaturals.store/',
+    mark: 'T',
+    tone: 'azure',
+  },
+  {
+    name: 'Book Shelf',
+    href: 'https://roopakcs.github.io/book-shelf/',
+    mark: 'B',
+    tone: 'amber',
+  },
+];
+
+const Hero = () => {
   return (
-    <div className="hero-content">
-      {/* Profile Card */}
-      <div className="profile-section">
-        <div className="profile-left">
-          <img 
-            src="/my-photo.jpg" 
-            alt="Profile" 
-            className="profile-image"
-          />
-          <div className="profile-info">
-            <h1 className="profile-name">Roopak C S</h1>
-            <p className="profile-title">Web Developer & UI/UX Designer</p>
-            <p className="profile-location">
-              <MapPin size={14} className="location-icon" />
-              Ramanathapuram, Tamil Nadu
-            </p>
-            <p className="profile-status">
-              <span className="status-dot"></span>
-              Available for work
-            </p>
+    <section id="top" className="hero-block reveal reveal-delay-1">
+      <h1 className="hero-headline">
+        Hey, I&apos;m Roopak.
+        <span className="hero-headline-muted">I make websites &amp; apps.</span>
+      </h1>
+
+      <div className="bio-index" role="list" aria-label="Profile overview">
+        <div className="bio-row" role="listitem">
+          <span className="mono-label">/does</span>
+          <p className="bio-value">
+            Web development, UI/UX design, and practical digital products.
+          </p>
+        </div>
+
+        <div className="bio-row" role="listitem">
+          <span className="mono-label">/origin</span>
+          <p className="bio-value">
+            B.Tech in IT at Saveetha Engineering College (8.4 GPA), from Ramanathapuram.
+          </p>
+        </div>
+
+        <div className="bio-row" role="listitem">
+          <span className="mono-label">/built</span>
+          <div className="bio-pills">
+            {builtItems.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bio-pill"
+              >
+                <span
+                  className={`bio-pill-dot${
+                    item.tone === 'azure'
+                      ? ' bio-pill-dot--azure'
+                      : item.tone === 'amber'
+                        ? ' bio-pill-dot--amber'
+                        : ''
+                  }`}
+                  aria-hidden="true"
+                >
+                  {item.mark}
+                </span>
+                <span>{item.name}</span>
+              </a>
+            ))}
           </div>
         </div>
-        <div className="profile-right">
-          <a href="/Roopak's CV.pdf" className="action-link" target='_blank'>
-            <ExternalLink size={14} className="link-icon" />
-            Open CV
-          </a>
-          {/* <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
-            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-          </button> */}
-        </div>
-      </div>
 
-      {/* Contact Row */}
-      <div className="contact-row">
-        <a href="mailto:roopaksenthilkumar@gmail.com" className="email-link">
-          <ExternalLink size={14} className="email-icon" />
-          roopaksenthilkumar@gmail.com
-        </a>
-        <div className="social-links">
-          <a href="https://leetcode.com/u/roopaksenthilkumar/" target="_blank" rel="noopener noreferrer" className="social-link">
-            <Code size={14} className="social-icon" />
-            LeetCode
-          </a>
-          <a href="https://linkedin.com/in/roopakcs" target="_blank" rel="noopener noreferrer" className="social-link">
-            <Linkedin size={14} className="social-icon" />
-            LinkedIn
-          </a><a href="https://github.com/RoopakCS" target="_blank" rel="noopener noreferrer" className="social-link">
-            <Github size={14} className="social-icon" />
-            GitHub
-          </a>
+        <div className="bio-row" role="listitem">
+          <span className="mono-label">/now</span>
+          <p className="bio-value">
+            Secretary at Tech Society, Saveetha — available for work &amp; collabs.
+          </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
