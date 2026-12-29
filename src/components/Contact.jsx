@@ -17,7 +17,7 @@ const Contact = () => {
 
     const subject = encodeURIComponent('Hello Roopak — Quick inquiry');
     const body = encodeURIComponent(
-      `Hi Roopak,\n\nI'd love to connect about a project or opportunity.\n\nReply to: ${trimmed}\n`
+      `Hi Roopak,\n\nI'd love to connect about a project or collaboration.\n\nReply to: ${trimmed}\n`
     );
     window.location.href = `mailto:roopaksenthilkumar@gmail.com?subject=${subject}&body=${body}`;
     setStatus('Opening your mail app…');
@@ -47,7 +47,7 @@ const Contact = () => {
                 <span className="inbox-time">Now</span>
               </div>
               <p className="inbox-subject">Let&apos;s build something useful</p>
-              <p className="inbox-snippet">Open to roles, freelance &amp; web ideas…</p>
+              <p className="inbox-snippet">Open to projects, freelance &amp; web ideas…</p>
             </div>
           </div>
 
@@ -79,7 +79,7 @@ const Contact = () => {
         <div>
           <h2 className="mono-label">/contact</h2>
           <p className="feature-card-copy">
-            Internships, projects, and design collabs.{' '}
+            Projects, freelance, and design collabs.{' '}
             <span>Drop your email and I&apos;ll get back to you.</span>
           </p>
         </div>

@@ -30,7 +30,7 @@ function App() {
             <h2 className="mono-label">/collaborate</h2>
             <p className="collab-heading">Work with me</p>
             <p className="collab-copy">
-              Open to internships, freelance builds, and UI/UX collaborations.
+              Open to freelance builds, web projects, and UI/UX collaborations.
               Reach out directly at <strong>roopaksenthilkumar@gmail.com</strong>.
             </p>
             <div className="collab-contact-meta">

@@ -267,7 +267,7 @@ input {
 
 .feature-card {
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0;
   background-color: var(--surface-low);
   border: 1px solid var(--border);
@@ -277,6 +277,7 @@ input {
 }
 
 .inbox-stage {
+  min-width: 0;
   padding: 24px 20px 0 24px;
   background-color: #0e0e0e;
   border-right: 1px solid var(--border);
@@ -286,6 +287,7 @@ input {
 }
 
 .inbox-mock {
+  min-width: 0;
   background-color: #131313;
   border: 1px solid var(--border-strong);
   border-bottom: none;
@@ -417,7 +419,8 @@ input {
 }
 
 .feature-card-body {
-  padding: 32px 28px;
+  min-width: 0;
+  padding: 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -447,11 +450,14 @@ input {
 .feature-form-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
 }
 
 .feature-input {
   flex: 1;
+  width: 100%;
   min-width: 0;
   background: transparent;
   border: none;
@@ -844,6 +850,99 @@ input {
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* Pamban Bridge subtle ambient animations */
+@keyframes trainCross {
+  0% {
+    transform: translateX(-90px);
+  }
+  100% {
+    transform: translateX(690px);
+  }
+}
+
+@keyframes waveDriftA {
+  0% {
+    transform: translateX(-6px);
+  }
+  100% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes waveDriftB {
+  0% {
+    transform: translateX(6px);
+  }
+  100% {
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes boatBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-1.5deg);
+  }
+}
+
+@keyframes beaconPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pamban-train {
+  animation: trainCross 22s linear infinite;
+  will-change: transform;
+}
+
+.pamban-waves-a {
+  animation: waveDriftA 6.5s ease-in-out infinite alternate;
+}
+
+.pamban-waves-b {
+  animation: waveDriftB 8s ease-in-out infinite alternate;
+}
+
+.pamban-boat {
+  transform-origin: 492px 78px;
+  animation: boatBob 4.8s ease-in-out infinite;
+}
+
+.pamban-beacon {
+  animation: beaconPulse 3.2s ease-in-out infinite;
+}
+
+.pamban-beacon--delay {
+  animation-delay: 1.6s;
+}
+
+.pamban-headlight {
+  animation: beaconPulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pamban-train,
+  .pamban-waves-a,
+  .pamban-waves-b,
+  .pamban-boat,
+  .pamban-beacon,
+  .pamban-headlight {
+    animation: none;
+  }
+
+  .pamban-train {
+    transform: translateX(128px);
+  }
 }
 
 .footer-meta-bar {

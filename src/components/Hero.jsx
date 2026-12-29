@@ -69,7 +69,7 @@ const Hero = () => {
         <div className="bio-row" role="listitem">
           <span className="mono-label">/now</span>
           <p className="bio-value">
-            ISM Intern at UPS &amp; OnePlus Campus Ambassador — available for collabs.
+            ISM Intern at UPS &amp; OnePlus Campus Ambassador.
           </p>
         </div>
       </div>
