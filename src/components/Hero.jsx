@@ -38,13 +38,6 @@ const Hero = () => {
         </div>
 
         <div className="bio-row" role="listitem">
-          <span className="mono-label">/origin</span>
-          <p className="bio-value">
-            B.Tech in IT at Saveetha Engineering College (8.4 GPA), from Ramanathapuram.
-          </p>
-        </div>
-
-        <div className="bio-row" role="listitem">
           <span className="mono-label">/built</span>
           <div className="bio-pills">
             {builtItems.map((item) => (
@@ -76,7 +69,7 @@ const Hero = () => {
         <div className="bio-row" role="listitem">
           <span className="mono-label">/now</span>
           <p className="bio-value">
-            Secretary at Tech Society, Saveetha — available for work &amp; collabs.
+            ISM Intern at UPS &amp; OnePlus Campus Ambassador — available for collabs.
           </p>
         </div>
       </div>
