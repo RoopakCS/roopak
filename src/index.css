@@ -50,6 +50,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 a {
@@ -205,6 +206,7 @@ input {
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-soft);
+  min-width: 0;
 }
 
 .bio-pills {
@@ -212,6 +214,7 @@ input {
   flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  min-width: 0;
 }
 
 .bio-pill {
@@ -530,6 +533,7 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .project-mark {
@@ -796,6 +800,7 @@ input {
 .collab-copy strong {
   color: var(--text-primary);
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 .collab-cta {
@@ -980,6 +985,7 @@ input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: 4px;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
@@ -995,17 +1001,30 @@ input {
   }
 
   .top-bar {
-    padding: 20px 0 52px;
+    padding: 20px 0 48px;
+  }
+
+  .hero-block {
+    margin-bottom: 44px;
+  }
+
+  .hero-headline {
+    margin-bottom: 32px;
+  }
+
+  .section-spacer {
+    margin-top: 56px;
   }
 
   .bio-row {
-    grid-template-columns: 88px 1fr;
+    grid-template-columns: 80px minmax(0, 1fr);
     gap: 12px;
     align-items: start;
   }
 
   .feature-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 48px;
   }
 
   .inbox-stage {
@@ -1022,17 +1041,43 @@ input {
   .index-list-row,
   .exp-head {
     flex-direction: column;
+    align-items: flex-start;
     gap: 4px;
+  }
+
+  .index-row-right {
+    white-space: normal;
   }
 
   .collab-band {
     flex-direction: column;
     align-items: flex-start;
+    margin-top: 56px;
+    padding-top: 32px;
+  }
+
+  .site-footer {
+    margin-top: 64px;
+    padding-bottom: 36px;
   }
 
   .footer-meta-bar {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
     gap: 12px;
+  }
+
+  .footer-socials {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .page-shell {
+    padding: 0 16px;
+  }
+
+  .bio-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 }

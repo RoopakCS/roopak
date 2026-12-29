@@ -162,7 +162,6 @@ const Footer = () => {
 
       <div className="footer-meta-bar">
         <div className="footer-left">
-          <span>© 2026 Roopak C S</span>
           <span className="footer-location">
             <MapPin size={12} strokeWidth={1.75} />
             Ramanathapuram, India
