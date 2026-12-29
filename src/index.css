@@ -518,7 +518,103 @@ input {
 
 .project-entry {
   display: block;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.24s ease;
+}
+
+.projects-stack:has(.project-entry:hover) .project-entry:not(:hover),
+.projects-stack:has(.project-entry:focus-visible) .project-entry:not(:focus-visible) {
+  opacity: 0.4;
+}
+
+.project-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--surface-low);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+  will-change: transform, opacity;
+}
+
+.project-preview.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.project-preview-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #111111;
+  overflow: hidden;
+}
+
+.project-preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-preview-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.project-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background-color: #111111;
+  border-top: 1px solid var(--border);
+}
+
+.project-preview-domain {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-preview-bar-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 768px) {
+  .project-preview {
+    display: none;
+  }
+
+  .projects-stack:has(.project-entry:hover) .project-entry:not(:hover) {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-entry,
+  .project-preview,
+  .project-preview-img {
+    transition: none;
+  }
 }
 
 .project-entry-head {
