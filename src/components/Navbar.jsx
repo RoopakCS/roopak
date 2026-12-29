@@ -16,7 +16,7 @@ const Navbar = () => {
       </a>
 
       <a
-        href="/Roopak's CV.pdf"
+        href="/Roopak-CS-CV.pdf"
         target="_blank"
         rel="noopener noreferrer"
         className="top-bar-link"

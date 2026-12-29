@@ -64,7 +64,7 @@ function App() {
             </p>
             <div className="collab-contact-meta">
               <a href="tel:+919994454835">+91 99944 54835</a>
-              <a href="/Roopak's CV.pdf" target="_blank" rel="noopener noreferrer">
+              <a href="/Roopak-CS-CV.pdf" target="_blank" rel="noopener noreferrer">
                 Roopak&apos;s CV
               </a>
             </div>

@@ -222,12 +222,10 @@ const Footer = () => {
 
       let x = trainXRef.current;
       const mode = spanModeRef.current;
-      const trainFront = x + TRAIN_LENGTH;
-      const trainBack = x;
-      const isOnSpan = trainFront > SPAN_START && trainBack < SPAN_END;
+      const isPastStopBeforeClear = x > STOP_X && x < SPAN_END;
 
       // Auto-lift once a queued train finishes clearing the lift span
-      if (mode === 'queued' && !isOnSpan) {
+      if (mode === 'queued' && !isPastStopBeforeClear) {
         spanModeRef.current = 'up';
         setSpanMode('up');
       }
@@ -266,8 +264,8 @@ const Footer = () => {
     }
 
     const x = trainXRef.current;
-    const isOnSpan = x + TRAIN_LENGTH > SPAN_START && x < SPAN_END;
-    if (isOnSpan) {
+    const isPastStopBeforeClear = x > STOP_X && x < SPAN_END;
+    if (isPastStopBeforeClear) {
       spanModeRef.current = 'queued';
       setSpanMode('queued');
     } else {
