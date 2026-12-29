@@ -15,7 +15,7 @@ const skills = [
 
 const Stack = () => {
   return (
-    <section id="stack" className="section-spacer">
+    <section id="stack" className="section-spacer scroll-reveal">
       <h2 className="mono-label">/stack</h2>
 
       <div className="stack-pills" role="list" aria-label="Technical skills">

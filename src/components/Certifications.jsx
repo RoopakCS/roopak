@@ -35,7 +35,7 @@ const certifications = [
 
 const Certifications = () => {
   return (
-    <section id="certifications" className="section-spacer">
+    <section id="certifications" className="section-spacer scroll-reveal">
       <h2 className="mono-label">/certifications</h2>
 
       <div className="index-list">
